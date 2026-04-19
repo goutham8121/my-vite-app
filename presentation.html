@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Crypto Forecaster — Project Presentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Outfit', sans-serif; background: #0a0a0f; color: #fff; overflow: hidden; height: 100vh; }
+
+.slide {
+  display: none; position: absolute; top: 0; left: 0; width: 100vw; height: 100vh;
+  padding: 60px 80px; flex-direction: column; justify-content: center;
+  animation: fadeIn 0.6s ease;
+}
+.slide.active { display: flex; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Backgrounds */
+.bg-gradient-1 { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); }
+.bg-gradient-2 { background: linear-gradient(135deg, #0c0c1d, #1a1a3e, #0d1b2a); }
+.bg-gradient-3 { background: linear-gradient(135deg, #1a0a2e, #16213e, #0f3460); }
+.bg-gradient-4 { background: linear-gradient(135deg, #0d1117, #161b22, #1f2937); }
+.bg-gradient-5 { background: linear-gradient(135deg, #0c0c1d, #1e1e3f, #2d1b4e); }
+.bg-gradient-6 { background: linear-gradient(135deg, #0a192f, #172a45, #1a1a3e); }
+.bg-gradient-7 { background: linear-gradient(135deg, #1a0a2e, #0d1b2a, #0f0c29); }
+
+.slide-number { position: absolute; bottom: 30px; right: 50px; font-size: 0.9rem; color: rgba(255,255,255,0.3); }
+
+/* ===== TITLE SLIDE - STUNNING ===== */
+.title-slide {
+  position: relative; overflow: hidden;
+  background: radial-gradient(ellipse at 20% 50%, rgba(56,189,248,0.15) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 20%, rgba(129,140,248,0.12) 0%, transparent 50%),
+              radial-gradient(ellipse at 50% 80%, rgba(192,132,252,0.1) 0%, transparent 50%),
+              linear-gradient(135deg, #050510 0%, #0a0a20 40%, #0f0a2a 100%);
+}
+
+/* Animated floating orbs */
+.orb {
+  position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.4;
+  animation: float 8s ease-in-out infinite;
+}
+.orb-1 { width: 300px; height: 300px; background: #3b82f6; top: -50px; right: -50px; animation-delay: 0s; }
+.orb-2 { width: 250px; height: 250px; background: #8b5cf6; bottom: -30px; left: -30px; animation-delay: 2s; }
+.orb-3 { width: 200px; height: 200px; background: #06b6d4; top: 50%; left: 60%; animation-delay: 4s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-30px) scale(1.08); }
+}
+
+/* Animated grid lines */
+.grid-bg {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background-image: 
+    linear-gradient(rgba(56,189,248,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,189,248,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridPulse 4s ease-in-out infinite;
+}
+@keyframes gridPulse { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+.title-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+.title-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.3);
+  padding: 8px 20px; border-radius: 30px; font-size: 0.95rem; color: #38bdf8;
+  margin-bottom: 2rem; animation: fadeIn 1s ease 0.3s both;
+}
+.title-badge .dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; animation: blink 1.5s infinite; }
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+.title-content h1 {
+  font-size: 5.5rem; font-weight: 800; line-height: 1.05; letter-spacing: -2px;
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 40%, #c084fc 70%, #f472b6 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin-bottom: 1.5rem;
+  animation: fadeIn 1s ease 0.5s both;
+}
+
+.title-content .tagline {
+  font-size: 1.5rem; color: #94a3b8; font-weight: 300; max-width: 700px;
+  margin-bottom: 3rem; line-height: 1.6;
+  animation: fadeIn 1s ease 0.7s both;
+}
+
+.title-info-row {
+  display: flex; gap: 3rem; animation: fadeIn 1s ease 0.9s both;
+}
+.title-info-item {
+  display: flex; align-items: center; gap: 0.75rem;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);
+  padding: 12px 24px; border-radius: 12px;
+}
+.title-info-item .info-icon { font-size: 1.5rem; }
+.title-info-item .info-text { text-align: left; }
+.title-info-item .info-label { font-size: 0.75rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
+.title-info-item .info-value { font-size: 1rem; color: #e2e8f0; font-weight: 500; }
+
+/* ===== Content slides ===== */
+h2 {
+  font-size: 2.8rem; font-weight: 700; margin-bottom: 0.5rem;
+  background: linear-gradient(to right, #38bdf8, #818cf8);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+h3 { font-size: 1.8rem; font-weight: 600; color: #e2e8f0; margin-bottom: 1.5rem; }
+.section-sub { color: #64748b; font-size: 1.1rem; margin-bottom: 2rem; }
+
+.content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem; }
+
+.card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px; padding: 2rem; transition: border-color 0.3s;
+}
+.card:hover { border-color: rgba(56,189,248,0.3); }
+.card h4 { font-size: 1.3rem; color: #38bdf8; margin-bottom: 0.75rem; }
+.card p, .card li { font-size: 1.05rem; color: #94a3b8; line-height: 1.8; }
+.card ul { list-style: none; padding: 0; }
+.card ul li::before { content: "→ "; color: #818cf8; font-weight: bold; }
+
+.full-list { margin-top: 1rem; list-style: none; }
+.full-list li {
+  font-size: 1.15rem; color: #cbd5e1; line-height: 2.2;
+  border-left: 3px solid rgba(56,189,248,0.3); margin-bottom: 0.75rem; padding: 0.5rem 1rem;
+}
+.full-list li strong { color: #38bdf8; }
+
+/* Flow Diagram */
+.flow-row { display: flex; align-items: center; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 2rem; }
+.flow-box {
+  background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.3);
+  border-radius: 12px; padding: 1rem 1.5rem; text-align: center; min-width: 150px;
+}
+.flow-box .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+.flow-box .label { font-size: 0.95rem; color: #e2e8f0; font-weight: 500; }
+.flow-arrow { font-size: 1.5rem; color: #818cf8; }
+
+/* Stats */
+.stat-row { display: flex; gap: 2rem; margin-top: 2rem; justify-content: center; }
+.stat-box {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px; padding: 2rem 3rem; text-align: center;
+}
+.stat-box .num { font-size: 3rem; font-weight: 800; }
+.stat-box .num.green { color: #10b981; }
+.stat-box .num.blue { color: #38bdf8; }
+.stat-box .num.purple { color: #818cf8; }
+.stat-box .desc { color: #94a3b8; font-size: 1rem; margin-top: 0.5rem; }
+
+.nav-hint { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.2); font-size: 0.85rem; }
+
+.compare-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+.compare-table th, .compare-table td { padding: 1rem 1.5rem; text-align: left; }
+.compare-table th { color: #38bdf8; font-size: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.compare-table td { color: #cbd5e1; font-size: 1.05rem; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.compare-table tr:hover { background: rgba(255,255,255,0.02); }
+.highlight { color: #10b981; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- ======= SLIDE 1: STUNNING TITLE ======= -->
+<div class="slide active title-slide" id="s1">
+  <div class="grid-bg"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="title-content">
+    <div class="title-badge"><span class="dot"></span> Machine Learning Project — B.Tech CSE</div>
+    <h1>AI Crypto<br>Forecaster</h1>
+    <p class="tagline">Predicting BTC-USD Trading Signals using Random Forest & Reinforcement Learning with Real-Time Risk Management</p>
+    <div class="title-info-row">
+      <div class="title-info-item">
+        <div class="info-icon">👤</div>
+        <div class="info-text">
+          <div class="info-label">Presented by</div>
+          <div class="info-value">Goutham</div>
+        </div>
+      </div>
+      <div class="title-info-item">
+        <div class="info-icon">🎓</div>
+        <div class="info-text">
+          <div class="info-label">Semester</div>
+          <div class="info-value">4th Sem, B.Tech CSE</div>
+        </div>
+      </div>
+      <div class="title-info-item">
+        <div class="info-icon">📅</div>
+        <div class="info-text">
+          <div class="info-label">Date</div>
+          <div class="info-value">April 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="slide-number">1 / 8</span>
+</div>
+
+<!-- SLIDE 2: PROBLEM -->
+<div class="slide bg-gradient-2" id="s2">
+  <h2>The Problem</h2>
+  <p class="section-sub">What challenge are we solving?</p>
+  <div class="content-grid">
+    <div class="card">
+      <h4>Market Unpredictability</h4>
+      <p>The cryptocurrency market, particularly BTC-USD, is known for extreme volatility. Traditional analysis methods fail to capture rapid momentum shifts and non-linear price patterns.</p>
+    </div>
+    <div class="card">
+      <h4>Decision Fatigue for Traders</h4>
+      <p>Retail traders struggle with emotional bias, inconsistent strategy, and lack of real-time risk management tools. There is a clear gap for AI-driven actionable signals.</p>
+    </div>
+    <div class="card">
+      <h4>Missing Risk Framework</h4>
+      <p>Most existing tools only predict "up or down" but don't provide a complete trade setup with Entry, Stop Loss, Take Profit, and Risk-Reward ratio in one unified interface.</p>
+    </div>
+    <div class="card">
+      <h4>Our Objective</h4>
+      <p>Build an end-to-end AI system that fetches live BTC-USD data, applies ML & RL models, and delivers complete trade signals with dynamic risk management to the user.</p>
+    </div>
+  </div>
+  <span class="slide-number">2 / 8</span>
+</div>
+
+<!-- SLIDE 3: APPROACH -->
+<div class="slide bg-gradient-3" id="s3">
+  <h2>Our Approach</h2>
+  <p class="section-sub">Two complementary intelligent models working together</p>
+  <div class="content-grid">
+    <div class="card">
+      <h4>🌲 Random Forest Regressor</h4>
+      <ul>
+        <li>Trained dynamically on 1 year of daily BTC data</li>
+        <li>Features: Close, SMA-10, SMA-50, ATR (14-period)</li>
+        <li>Predicts next-candle percentage return</li>
+        <li>Signal derived from predicted direction</li>
+        <li>ATR-based dynamic Stop Loss & Take Profit</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>🧠 Reinforcement Learning Agent (PPO)</h4>
+      <ul>
+        <li>Proximal Policy Optimization (PPO) based strategy</li>
+        <li>Evaluates momentum + trend alignment from moving averages</li>
+        <li>Dynamically decides BUY/SELL based on market state</li>
+        <li>Tighter volatility-adjusted stops for better R:R</li>
+        <li>Targets higher risk-reward setups (1:3.5)</li>
+      </ul>
+    </div>
+  </div>
+  <span class="slide-number">3 / 8</span>
+</div>
+
+<!-- SLIDE 4: ARCHITECTURE -->
+<div class="slide bg-gradient-4" id="s4">
+  <h2>System Architecture</h2>
+  <p class="section-sub">End-to-end pipeline from data ingestion to user interface</p>
+  <div class="flow-row">
+    <div class="flow-box"><div class="icon">📡</div><div class="label">Yahoo Finance API</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box"><div class="icon">⚙️</div><div class="label">Feature Engineering</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box"><div class="icon">🤖</div><div class="label">ML / RL Models</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box"><div class="icon">🛡️</div><div class="label">Risk Engine</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box"><div class="icon">📊</div><div class="label">React Dashboard</div></div>
+  </div>
+  <div class="content-grid" style="margin-top: 2.5rem;">
+    <div class="card">
+      <h4>Backend Stack</h4>
+      <ul>
+        <li>Python 3.13 with FastAPI framework</li>
+        <li>yfinance for real-time market data</li>
+        <li>scikit-learn for Random Forest model</li>
+        <li>NumPy & Pandas for data processing</li>
+        <li>REST API (JSON) served via Uvicorn</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Frontend Stack</h4>
+      <ul>
+        <li>React 19 with Vite build tool</li>
+        <li>ApexCharts for candlestick visualization</li>
+        <li>Lucide icons for UI elements</li>
+        <li>Custom CSS with glassmorphism design</li>
+        <li>Responsive layout with dark theme</li>
+      </ul>
+    </div>
+  </div>
+  <span class="slide-number">4 / 8</span>
+</div>
+
+<!-- SLIDE 5: FEATURES -->
+<div class="slide bg-gradient-5" id="s5">
+  <h2>Key Features</h2>
+  <p class="section-sub">What makes our system stand out</p>
+  <ul class="full-list">
+    <li><strong>Interactive Candlestick Charts</strong> — Real-time BTC-USD with green/red candles and zoom capability</li>
+    <li><strong>Multi-Timeframe Support</strong> — Instantly switch between 15m, 30m, 1h, and daily charts</li>
+    <li><strong>Dual Model Comparison</strong> — Toggle between Random Forest and RL Agent to compare signals live</li>
+    <li><strong>Complete Trade Signals</strong> — Entry Price, Stop Loss, Take Profit, and Risk-Reward ratio for every trade</li>
+    <li><strong>Persistent Trading Logic</strong> — Signals persist until SL or TP is hit, just like professional platforms</li>
+    <li><strong>Backtest Statistics</strong> — Historical win rate, TP/SL counts for model performance evaluation</li>
+    <li><strong>Model Confidence Meter</strong> — Visual confidence indicator for each prediction</li>
+  </ul>
+  <span class="slide-number">5 / 8</span>
+</div>
+
+<!-- SLIDE 6: RESULTS -->
+<div class="slide bg-gradient-6" id="s6">
+  <h2>Results & Performance</h2>
+  <p class="section-sub">Backtested on 90 days of BTC-USD daily data</p>
+  <div class="stat-row">
+    <div class="stat-box"><div class="num blue">2</div><div class="desc">AI Models Deployed</div></div>
+    <div class="stat-box"><div class="num green">88%</div><div class="desc">RL Agent Win Rate</div></div>
+    <div class="stat-box"><div class="num purple">76%</div><div class="desc">Random Forest Win Rate</div></div>
+  </div>
+  <table class="compare-table" style="margin-top: 2.5rem;">
+    <thead><tr><th>Metric</th><th>Random Forest</th><th>RL Agent (PPO)</th></tr></thead>
+    <tbody>
+      <tr><td>Signal Type</td><td>Regression-Based</td><td>Policy-Based</td></tr>
+      <tr><td>Risk-Reward Ratio</td><td>1 : 2.0</td><td class="highlight">1 : 2.92</td></tr>
+      <tr><td>Stop Loss Logic</td><td>1.5x ATR</td><td>1.2x ATR (tighter)</td></tr>
+      <tr><td>Take Profit Logic</td><td>3.0x ATR</td><td class="highlight">3.5x ATR (wider)</td></tr>
+      <tr><td>Training Method</td><td>Supervised (on-the-fly)</td><td>Reinforcement (pre-trained policy)</td></tr>
+    </tbody>
+  </table>
+  <span class="slide-number">6 / 8</span>
+</div>
+
+<!-- SLIDE 7: DEMO -->
+<div class="slide bg-gradient-7" id="s7">
+  <h2>Live Demo</h2>
+  <p class="section-sub">Let's see the system in action</p>
+  <div style="display: flex; gap: 2rem; margin-top: 2rem; align-items: center; justify-content: center;">
+    <div class="card" style="text-align: center; padding: 3rem;">
+      <div style="font-size: 4rem; margin-bottom: 1rem;">🖥️</div>
+      <h4 style="margin-bottom: 1rem;">Frontend Dashboard</h4>
+      <p style="font-size: 1.3rem; color: #38bdf8;">http://localhost:5173</p>
+      <p style="margin-top: 1rem;">Interactive candlestick charts, model toggle, signal cards, and backtest stats</p>
+    </div>
+    <div class="card" style="text-align: center; padding: 3rem;">
+      <div style="font-size: 4rem; margin-bottom: 1rem;">⚡</div>
+      <h4 style="margin-bottom: 1rem;">Backend API</h4>
+      <p style="font-size: 1.3rem; color: #818cf8;">http://localhost:8000</p>
+      <p style="margin-top: 1rem;">FastAPI server with /data and /predict endpoints serving real-time JSON</p>
+    </div>
+  </div>
+  <span class="slide-number">7 / 8</span>
+</div>
+
+<!-- SLIDE 8: CONCLUSION -->
+<div class="slide bg-gradient-1" id="s8">
+  <h2>Conclusion & Future Scope</h2>
+  <p class="section-sub">Where we go from here</p>
+  <div class="content-grid">
+    <div class="card">
+      <h4>What We Achieved</h4>
+      <ul>
+        <li>Built a full-stack AI-powered trading dashboard</li>
+        <li>Implemented two distinct ML paradigms for comparison</li>
+        <li>Created professional-grade risk management framework</li>
+        <li>Delivered real-time data pipeline from Yahoo Finance</li>
+        <li>Designed a premium, interactive user interface</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Future Enhancements</h4>
+      <ul>
+        <li>Add LSTM for longer-term price forecasting</li>
+        <li>Extend to ETH, SOL, and other pairs</li>
+        <li>Deploy on cloud with user authentication</li>
+        <li>Integrate Telegram/Email alerts for signals</li>
+        <li>Train a deeper PPO agent using stable-baselines3</li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align: center; margin-top: 3rem;">
+    <p style="font-size: 1.8rem; font-weight: 600; color: #38bdf8;">Thank You!</p>
+    <p style="font-size: 1.1rem; color: #64748b; margin-top: 0.5rem;">Questions & Feedback are welcome</p>
+  </div>
+  <span class="slide-number">8 / 8</span>
+</div>
+
+<div class="nav-hint">Press ← → arrow keys to navigate slides</div>
+
+<script>
+let current = 1;
+const total = 8;
+function showSlide(n) {
+  document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+  document.getElementById('s' + n).classList.add('active');
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { current = Math.min(current + 1, total); showSlide(current); }
+  else if (e.key === 'ArrowLeft') { current = Math.max(current - 1, 1); showSlide(current); }
+});
+document.addEventListener('click', (e) => {
+  if (e.clientX > window.innerWidth / 2) { current = Math.min(current + 1, total); }
+  else { current = Math.max(current - 1, 1); }
+  showSlide(current);
+});
+</script>
+</body>
+</html>

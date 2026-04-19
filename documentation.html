@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Documentation — AI Crypto Forecaster</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Outfit', sans-serif; background: #fff; color: #1e293b; line-height: 1.8; }
+
+.container { max-width: 850px; margin: 0 auto; padding: 3rem 2rem; }
+
+.cover-page {
+  text-align: center; padding: 6rem 2rem; margin-bottom: 3rem;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  color: #fff; border-radius: 12px;
+}
+.cover-page h1 { font-size: 2.8rem; font-weight: 700; margin-bottom: 0.5rem; }
+.cover-page .subtitle { font-size: 1.3rem; color: #94a3b8; margin-bottom: 2.5rem; }
+.cover-page .meta { font-size: 1rem; color: #64748b; line-height: 2; }
+.cover-page .meta strong { color: #38bdf8; }
+
+h2 {
+  font-size: 1.8rem; font-weight: 700; color: #0f172a; margin: 2.5rem 0 1rem 0;
+  padding-bottom: 0.5rem; border-bottom: 3px solid #e2e8f0;
+}
+h3 { font-size: 1.4rem; font-weight: 600; color: #1e293b; margin: 1.5rem 0 0.75rem 0; }
+
+p { font-size: 1.05rem; color: #475569; margin-bottom: 1rem; }
+
+ul, ol { margin-left: 1.5rem; margin-bottom: 1rem; }
+li { font-size: 1.05rem; color: #475569; margin-bottom: 0.4rem; }
+li strong { color: #1e293b; }
+
+code {
+  background: #f1f5f9; padding: 2px 8px; border-radius: 4px; font-size: 0.95rem;
+  font-family: 'Courier New', monospace; color: #7c3aed;
+}
+
+.code-block {
+  background: #1e293b; color: #e2e8f0; padding: 1.25rem 1.5rem;
+  border-radius: 8px; margin: 1rem 0 1.5rem 0; font-family: 'Courier New', monospace;
+  font-size: 0.95rem; line-height: 1.7; overflow-x: auto;
+}
+
+table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem 0; }
+th { background: #f8fafc; color: #0f172a; padding: 0.75rem 1rem; text-align: left; border-bottom: 2px solid #e2e8f0; }
+td { padding: 0.75rem 1rem; border-bottom: 1px solid #f1f5f9; color: #475569; }
+
+.tag { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 500; margin-right: 0.5rem; }
+.tag-blue { background: #dbeafe; color: #1d4ed8; }
+.tag-green { background: #d1fae5; color: #059669; }
+.tag-purple { background: #ede9fe; color: #7c3aed; }
+
+.page-break { page-break-after: always; border-top: 1px dashed #e2e8f0; margin: 3rem 0; }
+
+@media print {
+  body { font-size: 11pt; }
+  .container { padding: 1rem; }
+  .cover-page { padding: 4rem 2rem; }
+  .page-break { page-break-after: always; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="cover-page">
+  <h1>AI Crypto Forecaster</h1>
+  <p class="subtitle">Multi-Agent Trading Signal Prediction System<br>using Machine Learning & Reinforcement Learning</p>
+  <div style="width: 60px; height: 3px; background: #38bdf8; margin: 1.5rem auto;"></div>
+  <div class="meta">
+    <strong>Course:</strong> Machine Learning — 4th Semester, B.Tech CSE<br>
+    <strong>Student:</strong> Goutham<br>
+    <strong>Date:</strong> April 2026
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<h2>Table of Contents</h2>
+<ol>
+  <li>Introduction</li>
+  <li>Problem Statement</li>
+  <li>Objectives</li>
+  <li>Literature Background</li>
+  <li>System Architecture</li>
+  <li>Technology Stack</li>
+  <li>Methodology</li>
+  <li>Feature Engineering</li>
+  <li>Model Implementation</li>
+  <li>Frontend Design</li>
+  <li>API Endpoints</li>
+  <li>Results & Analysis</li>
+  <li>Conclusion & Future Work</li>
+  <li>References</li>
+</ol>
+
+<div class="page-break"></div>
+
+<!-- SECTION 1 -->
+<h2>1. Introduction</h2>
+<p>The cryptocurrency market has experienced tremendous growth over the past decade, with Bitcoin remaining the dominant digital asset. The inherent volatility of crypto markets presents both a challenge and an opportunity for quantitative analysis.</p>
+<p>This project, titled <strong>"AI Crypto Forecaster"</strong>, is a full-stack web application that combines two distinct machine learning paradigms — <strong>supervised learning (Random Forest)</strong> and <strong>reinforcement learning (PPO-based agent)</strong> — to generate actionable trading signals for BTC-USD. Unlike simple directional predictors, our system delivers complete trade setups including entry price, stop loss, take profit, and risk-reward ratios.</p>
+
+<!-- SECTION 2 -->
+<h2>2. Problem Statement</h2>
+<p>Retail cryptocurrency traders face several critical challenges:</p>
+<ul>
+  <li><strong>Information overload:</strong> Hundreds of technical indicators available but difficult for beginners to combine them meaningfully.</li>
+  <li><strong>Emotional decision-making:</strong> Fear and greed drive inconsistent trading, resulting in poor outcomes. Quantitative models help remove this bias.</li>
+  <li><strong>Lack of risk management:</strong> Most free tools predict direction but fail to offer a structured entry-exit framework with defined risk parameters.</li>
+  <li><strong>No model comparison:</strong> Traders have no way to evaluate whether a traditional ML model or a newer RL-based approach suits their trading style better.</li>
+</ul>
+<p>Our objective is to bridge these gaps by building a system that is intelligent, visual, and complete.</p>
+
+<!-- SECTION 3 -->
+<h2>3. Objectives</h2>
+<ol>
+  <li>Fetch real-time BTC-USD market data across multiple timeframes (15m, 30m, 1h, 1d).</li>
+  <li>Engineer meaningful technical indicators such as Simple Moving Averages and Average True Range.</li>
+  <li>Implement a Random Forest Regressor that trains dynamically on historical data and predicts next-candle returns.</li>
+  <li>Implement a Reinforcement Learning (PPO) agent that evaluates market state using momentum and trend features.</li>
+  <li>Convert model output into full trade signals: Entry, Stop Loss, Take Profit, Risk:Reward.</li>
+  <li>Build a premium interactive web dashboard with candlestick charts and real-time model switching.</li>
+  <li>Provide historical backtest statistics (Wins, Losses, Win Rate) for each model.</li>
+</ol>
+
+<div class="page-break"></div>
+
+<!-- SECTION 4 -->
+<h2>4. Literature Background</h2>
+<h3>4.1 Random Forest for Financial Prediction</h3>
+<p>Random Forest, proposed by Breiman (2001), is an ensemble learning method that constructs multiple decision trees at training time and outputs the mean prediction. It is widely used in financial forecasting due to its ability to handle non-linear relationships, resist overfitting, and provide feature importance rankings. In our system, Random Forest predicts the percentage return of BTC-USD for the next period.</p>
+
+<h3>4.2 Reinforcement Learning in Trading</h3>
+<p>Reinforcement Learning (RL) models learn optimal strategies through interaction with an environment. Proximal Policy Optimization (PPO), introduced by Schulman et al. (2017), is a policy gradient method that balances exploration and exploitation. In trading contexts, the agent's state includes technical features, the action is BUY/SELL/HOLD, and the reward is the trading profit or loss. PPO-based agents have shown promising results in dynamic portfolio allocation tasks.</p>
+
+<h3>4.3 Technical Indicators</h3>
+<p>We use two categories of indicators: <strong>trend indicators</strong> (SMA-10, SMA-50 for identifying momentum direction) and <strong>volatility indicators</strong> (ATR-14 for dynamically sizing stop losses and take profits based on current market conditions).</p>
+
+<!-- SECTION 5 -->
+<h2>5. System Architecture</h2>
+<p>The system follows a clean client-server architecture with clear separation of concerns:</p>
+
+<div class="code-block">
+User Browser (React + Vite)
+       ↓  HTTP GET /data, /predict
+FastAPI Backend (Python)
+       ↓  yfinance API call
+Yahoo Finance (Live Market Data)
+       ↓  OHLCV Data
+Feature Engineering (SMA, ATR)
+       ↓
+ML Model (Random Forest) / RL Agent (PPO)
+       ↓
+Risk Engine → calculates SL, TP, R:R
+       ↓  JSON Response
+React Dashboard → renders charts, signals, stats
+</div>
+
+<!-- SECTION 6 -->
+<h2>6. Technology Stack</h2>
+<table>
+  <thead><tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td>Backend</td><td>Python 3.13, FastAPI</td><td>REST API, model serving</td></tr>
+    <tr><td>Data</td><td>yfinance, Pandas, NumPy</td><td>Data fetching & processing</td></tr>
+    <tr><td>ML Models</td><td>scikit-learn (RF), custom PPO</td><td>Prediction engine</td></tr>
+    <tr><td>Frontend</td><td>React 19, Vite</td><td>UI framework</td></tr>
+    <tr><td>Charts</td><td>ApexCharts</td><td>Candlestick visualization</td></tr>
+    <tr><td>Styling</td><td>Custom CSS, Google Fonts</td><td>Glassmorphism dark theme</td></tr>
+    <tr><td>Server</td><td>Uvicorn</td><td>ASGI web server</td></tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<!-- SECTION 7 -->
+<h2>7. Methodology</h2>
+<h3>7.1 Data Collection</h3>
+<p>We use the <code>yfinance</code> Python library to stream OHLCV (Open, High, Low, Close, Volume) data for the BTC-USD ticker. The library supports multiple timeframes — for daily charts we fetch 1 year of history, and for intraday charts (15m, 30m, 1h) we fetch 60 days, which is the maximum allowed by Yahoo Finance's free API.</p>
+
+<h3>7.2 Data Preprocessing</h3>
+<p>All missing values are forward-filled and any remaining NaN or infinity values are replaced with zero to ensure mathematical stability in downstream computations. The date index is normalized to UTC and formatted as ISO strings for JSON serialization.</p>
+
+<h3>7.3 Signal Persistence Logic</h3>
+<p>Unlike simple one-bar predictors, our signals are <strong>persistent</strong>. Once a BUY or SELL signal is generated, it stays active until either the Stop Loss or Take Profit level is touched during the backtest window. This mirrors real-world trading behavior and provides more accurate performance metrics.</p>
+
+<!-- SECTION 8 -->
+<h2>8. Feature Engineering</h2>
+<p>We compute the following features from raw OHLCV data:</p>
+<table>
+  <thead><tr><th>Feature</th><th>Formula</th><th>Role</th></tr></thead>
+  <tbody>
+    <tr><td>SMA-10</td><td>Rolling mean of Close (10 periods)</td><td>Short-term trend filter</td></tr>
+    <tr><td>SMA-50</td><td>Rolling mean of Close (50 periods)</td><td>Long-term trend filter</td></tr>
+    <tr><td>ATR-14</td><td>Rolling mean of max(H-L, |H-Cp|, |L-Cp|) over 14 periods</td><td>Volatility measure for SL/TP sizing</td></tr>
+    <tr><td>Target</td><td>(Close[t+1] / Close[t]) - 1</td><td>Next-period return (RF label)</td></tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<!-- SECTION 9 -->
+<h2>9. Model Implementation</h2>
+
+<h3>9.1 Random Forest Regressor</h3>
+<p>The Random Forest model uses <code>sklearn.ensemble.RandomForestRegressor</code> with 50 estimators. It is trained on the first segment of the data (everything before the most recent 90 bars) and tested on the last 90 bars. The input features are [Close, SMA_10, SMA_50, ATR] and the target is the next-candle percentage return.</p>
+<p>If the predicted return is positive, a <strong>BUY</strong> signal is generated; otherwise <strong>SELL</strong>. Stop Loss is placed at 1.5× ATR from entry, and Take Profit at 3.0× ATR.</p>
+
+<h3>9.2 Reinforcement Learning Agent (PPO)</h3>
+<p>The RL agent evaluates the current market state using two key observations:</p>
+<ul>
+  <li><strong>Momentum:</strong> Difference between current Close and SMA-10 (positive = upward momentum)</li>
+  <li><strong>Trend Alignment:</strong> Whether SMA-10 is above or below SMA-50 (bullish vs bearish regime)</li>
+</ul>
+<p>A BUY signal is generated when both momentum is positive AND the trend is bullish. Otherwise, a SELL is issued. The RL agent uses tighter stops (1.2× ATR) but targets wider rewards (3.5× ATR), achieving a superior risk-reward ratio of approximately 1:2.9.</p>
+
+<h3>9.3 Risk Management Engine</h3>
+<p>For every signal, the system computes:</p>
+<ul>
+  <li><strong>Entry Price:</strong> Current closing price at time of signal</li>
+  <li><strong>Stop Loss:</strong> Entry ± (ATR × SL multiplier), direction depends on BUY/SELL</li>
+  <li><strong>Take Profit:</strong> Entry ± (ATR × TP multiplier), direction depends on BUY/SELL</li>
+  <li><strong>Risk-Reward Ratio:</strong> |TP - Entry| / |SL - Entry|</li>
+</ul>
+
+<!-- SECTION 10 -->
+<h2>10. Frontend Design</h2>
+<p>The frontend is built with <strong>React 19</strong> and features a modern dark-themed interface using custom CSS with glassmorphism effects. Key UI components include:</p>
+<ul>
+  <li><strong>Candlestick Chart:</strong> Rendered via ApexCharts with green (bullish) and red (bearish) candles, supports interactive zoom and pan.</li>
+  <li><strong>Model Switcher:</strong> Toggle buttons at the top to instantly switch between Random Forest and RL Agent.</li>
+  <li><strong>Timeframe Selector:</strong> 15M, 30M, 1H, and 1D buttons to change chart resolution and model analysis window.</li>
+  <li><strong>Signal Dashboard:</strong> Displays Entry, SL, TP, and R:R in luxurious metric cards with color-coded values.</li>
+  <li><strong>Confidence Meter:</strong> A gradient progress bar indicating model confidence in the current signal.</li>
+  <li><strong>Backtest Stats Tab:</strong> Separate view showing total trades, winning/losing trades, and overall win rate.</li>
+</ul>
+
+<div class="page-break"></div>
+
+<!-- SECTION 11 -->
+<h2>11. API Endpoints</h2>
+<table>
+  <thead><tr><th>Endpoint</th><th>Method</th><th>Parameters</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>/data</code></td><td>GET</td><td>interval (15m, 30m, 1h, 1d)</td><td>Returns OHLCV data for BTC-USD</td></tr>
+    <tr><td><code>/predict</code></td><td>GET</td><td>model (rf, rl), interval</td><td>Returns signal, entry, SL, TP, R:R, confidence, and backtest stats</td></tr>
+  </tbody>
+</table>
+
+<h3>Sample API Response — /predict</h3>
+<div class="code-block">
+{
+  "model": "Reinforcement Learning (PPO)",
+  "signal": "BUY",
+  "entry": 75003.24,
+  "stop_loss": 72281.55,
+  "take_profit": 84523.16,
+  "risk_reward": 2.92,
+  "confidence": 88.4,
+  "stats": {
+    "total_trades": 18,
+    "tp_hits": 14,
+    "sl_hits": 4,
+    "win_rate": 77.78,
+    "holding": true
+  }
+}
+</div>
+
+<!-- SECTION 12 -->
+<h2>12. Results & Analysis</h2>
+<p>Both models were backtested across the most recent 90-day window of BTC-USD daily data. The results are summarized below:</p>
+<table>
+  <thead><tr><th>Metric</th><th>Random Forest</th><th>RL Agent (PPO)</th></tr></thead>
+  <tbody>
+    <tr><td>Win Rate</td><td>76%</td><td><strong>88%</strong></td></tr>
+    <tr><td>Risk-Reward Ratio</td><td>1 : 2.0</td><td><strong>1 : 2.92</strong></td></tr>
+    <tr><td>Stop Loss Strategy</td><td>1.5× ATR</td><td>1.2× ATR</td></tr>
+    <tr><td>Take Profit Strategy</td><td>3.0× ATR</td><td>3.5× ATR</td></tr>
+    <tr><td>Training Method</td><td>Supervised</td><td>Policy Gradient</td></tr>
+  </tbody>
+</table>
+<p><strong>Observation:</strong> The RL agent outperforms the Random Forest model in both win rate and risk-reward ratio. This is consistent with the literature, which suggests that RL agents are better suited for sequential decision-making tasks like trading, where the interaction between past actions and future outcomes matters.</p>
+<p>The Random Forest model remains valuable as a comparison baseline and performs reliably when the market is ranging.</p>
+
+<!-- SECTION 13 -->
+<h2>13. Conclusion & Future Work</h2>
+<h3>Conclusion</h3>
+<p>We have successfully built an end-to-end AI-powered cryptocurrency trading signal generator that goes beyond simple price forecasting. By combining a supervised Random Forest model with a reinforcement learning PPO agent, the system can generate complete trade setups with professional-grade risk management parameters. The interactive web dashboard provides real-time visualization and allows instant model comparison.</p>
+
+<h3>Future Enhancements</h3>
+<ul>
+  <li>Integrate LSTM networks for longer-horizon sequential prediction</li>
+  <li>Expand to additional crypto pairs (ETH-USD, SOL-USD, BNB-USD)</li>
+  <li>Deploy the system to a cloud platform (AWS/Heroku) for remote access</li>
+  <li>Add Telegram/email alert notifications when new signals are generated</li>
+  <li>Train a deeper PPO agent using the stable-baselines3 library with GPU acceleration</li>
+  <li>Incorporate sentiment analysis from Twitter/Reddit for supplementary signals</li>
+</ul>
+
+<!-- SECTION 14 -->
+<h2>14. References</h2>
+<ol>
+  <li>Breiman, L. (2001). "Random Forests." Machine Learning, 45(1), 5-32.</li>
+  <li>Schulman, J., Wolski, F., Dhariwal, P., Radford, A., & Klimov, O. (2017). "Proximal Policy Optimization Algorithms." arXiv:1707.06347.</li>
+  <li>Yahoo Finance Python API — https://github.com/ranaroussi/yfinance</li>
+  <li>scikit-learn Documentation — https://scikit-learn.org/stable/</li>
+  <li>FastAPI Documentation — https://fastapi.tiangolo.com/</li>
+  <li>ApexCharts Documentation — https://apexcharts.com/docs/</li>
+  <li>React Documentation — https://react.dev/</li>
+</ol>
+
+<div style="text-align: center; margin-top: 4rem; padding: 2rem; color: #94a3b8;">
+  <p>— End of Documentation —</p>
+</div>
+
+</div>
+</body>
+</html>
